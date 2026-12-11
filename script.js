@@ -916,3 +916,89 @@
     });
   }, { passive: true });
 })();
+
+// =========================================================
+// 9. CERTIFICATE PREVIEW MODAL CONTROLLER
+// =========================================================
+(function initCertificatePreviewModal() {
+  const triggers = document.querySelectorAll('[data-cert-preview]');
+  if (!triggers.length) return;
+
+  const modal = document.createElement('div');
+  modal.id = 'certPreviewModal';
+  modal.className = 'recruiter-modal-overlay';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'certModalTitle');
+  modal.setAttribute('aria-hidden', 'true');
+  modal.innerHTML = [
+    '<div class="recruiter-modal-backdrop" data-close-cert-modal></div>',
+    '<div class="recruiter-modal-dialog" role="document" style="max-width: 780px;">',
+    '  <div class="recruiter-modal-header">',
+    '    <div>',
+    '      <span class="hud-tag tag-cyan">CREDENTIAL PREVIEW</span>',
+    '      <h3 id="certModalTitle" class="recruiter-heading"></h3>',
+    '      <p id="certModalMeta" class="cert-modal-meta"></p>',
+    '    </div>',
+    '    <button type="button" class="recruiter-close-btn" data-close-cert-modal aria-label="Close Certificate Preview">&times;</button>',
+    '  </div>',
+    '  <div class="recruiter-modal-body">',
+    '    <img id="certModalImg" class="cert-modal-img" src="" alt="" />',
+    '  </div>',
+    '</div>'
+  ].join('\n');
+  document.body.appendChild(modal);
+
+  const titleEl = modal.querySelector('#certModalTitle');
+  const metaEl = modal.querySelector('#certModalMeta');
+  const imgEl = modal.querySelector('#certModalImg');
+  const closeBtn = modal.querySelector('[data-close-cert-modal].recruiter-close-btn');
+  let lastFocused = null;
+
+  function openCertModal(trigger) {
+    lastFocused = document.activeElement;
+    const src = trigger.getAttribute('data-cert-src') || '';
+    const title = trigger.getAttribute('data-cert-title') || 'Certificate Preview';
+    const issuer = trigger.getAttribute('data-cert-issuer') || '';
+    const date = trigger.getAttribute('data-cert-date') || '';
+    const id = trigger.getAttribute('data-cert-id') || '';
+
+    titleEl.textContent = title;
+    metaEl.textContent = [issuer, date, id ? `Credential ID: ${id}` : ''].filter(Boolean).join(' • ');
+    imgEl.src = src;
+    imgEl.alt = `${title} certificate issued by ${issuer} (${id})`;
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeCertModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+    }
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openCertModal(trigger);
+    });
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target.hasAttribute('data-close-cert-modal')) {
+      closeCertModal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeCertModal();
+    }
+  });
+})();

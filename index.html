@@ -20,7 +20,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pragy Mathur | Aspiring Associate Product Manager</title>
   <meta name="description" content="Portfolio of Pragy Mathur — Aspiring Associate Product Manager &amp; Integrated MBA candidate specializing in International Business, AI Product Strategy, Fintech, and Logistics.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261211">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* Homepage Specific Layout & Showcase Styles */
@@ -608,8 +608,32 @@
       </p>
     </div>
 
-    <div class="about-cards" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-      <article class="about-card reveal" style="--d: 90ms;">
+    <div class="about-cards" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px;">
+      <article class="about-card reveal" style="--d: 90ms; display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+          <span class="case-badge-pill" style="border-color: #00e5ff; color: #00e5ff; background: rgba(0, 229, 255, 0.12); white-space: nowrap;">Course Certificate</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: #94a3b8; white-space: nowrap;">Product Space</span>
+        </div>
+        <h4 style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">AI for Product Managers</h4>
+        <button type="button" class="cert-thumb-btn" data-cert-preview data-cert-src="./images/PSCERT-C-C8FDCR.jpg?v=20261211" data-cert-title="AI for Product Managers" data-cert-issuer="Product Space" data-cert-date="December 2026" data-cert-id="PSCERT-C-C8FDCR" aria-label="Preview AI for Product Managers certificate image">
+          <img src="./images/PSCERT-C-C8FDCR.jpg?v=20261211" alt="Certificate of Completion for AI for Product Managers issued by Product Space to Pragy Mathur (Credential ID: PSCERT-C-C8FDCR)" class="cert-thumb-img" loading="lazy" />
+        </button>
+        <p style="font-size: 13px; color: #94a3b8; line-height: 1.6; margin-bottom: 10px;">
+          Issued December 2026 by Product Space &bull; Credential ID: <span style="font-family: var(--font-mono); color: #cbd5e1;">PSCERT-C-C8FDCR</span>
+        </p>
+        <div class="cert-skills-row" aria-label="Certificate skills">
+          <span class="case-badge-pill">AI Product Management</span>
+          <span class="case-badge-pill">LLMs</span>
+          <span class="case-badge-pill">RAG</span>
+          <span class="case-badge-pill">AI Agents</span>
+          <span class="case-badge-pill">Prompt Engineering</span>
+        </div>
+        <a href="./images/PSCERT-C-C8FDCR.jpg?v=20261211" target="_blank" rel="noopener noreferrer" class="hud-link" style="margin-top: auto;" data-cert-preview data-cert-src="./images/PSCERT-C-C8FDCR.jpg?v=20261211" data-cert-title="AI for Product Managers" data-cert-issuer="Product Space" data-cert-date="December 2026" data-cert-id="PSCERT-C-C8FDCR">
+          View Certificate Image ↗
+        </a>
+      </article>
+
+      <article class="about-card reveal" style="--d: 130ms; display: flex; flex-direction: column;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
           <span class="case-badge-pill" style="border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.12);">Verified Credential</span>
           <span style="font-family: var(--font-mono); font-size: 12px; color: #94a3b8;">PMI KICKOFF™</span>
@@ -618,12 +642,12 @@
         <p style="font-size: 13px; color: #94a3b8; line-height: 1.6; margin-bottom: 14px;">
           Project Management Institute (PMI) verified credential covering waterfall/predictive scheduling, milestone risk analysis, and stakeholder governance.
         </p>
-        <a href="https://lnkd.in/p/d6pniVbi" target="_blank" rel="noopener noreferrer" class="hud-link">
+        <a href="https://lnkd.in/p/d6pniVbi" target="_blank" rel="noopener noreferrer" class="hud-link" style="margin-top: auto;">
           Verify Badge / Credential Record ↗
         </a>
       </article>
 
-      <article class="about-card reveal" style="--d: 130ms;">
+      <article class="about-card reveal" style="--d: 170ms; display: flex; flex-direction: column;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
           <span class="case-badge-pill" style="border-color: #f59e0b; color: #f59e0b; background: rgba(245, 158, 11, 0.12);">Course Certificate</span>
           <span style="font-family: var(--font-mono); font-size: 12px; color: #94a3b8;">Coursera / Yale</span>
@@ -632,7 +656,7 @@
         <p style="font-size: 13px; color: #94a3b8; line-height: 1.6; margin-bottom: 14px;">
           Comprehensive foundation in financial risk management, behavioral finance, derivatives, and capital market dynamics.
         </p>
-        <a href="./cv.html" class="hud-link">
+        <a href="./cv.html" class="hud-link" style="margin-top: auto;">
           Review in Detailed CV &rarr;
         </a>
       </article>
@@ -745,7 +769,7 @@
 <!-- ========================================================= -->
 <!-- SCRIPTS                                                   -->
 <!-- ========================================================= -->
-<script src="script.js"></script>
+<script src="script.js?v=20261211"></script>
 
 </body>
 </html>
